@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory for Rehan ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at top, #0b1020, #000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+}
+
+/* background hearts (non clickable) */
+.heart-bg{
+    position:absolute;
+    color:rgba(255,255,255,0.15);
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* main card */
+.card{
+    width:280px;
+    height:380px;
+    background:linear-gradient(145deg,#ff0057,#ffb300);
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(255,0,0,0.4);
+    position:relative;
+    cursor:pointer;
+    transition:0.6s;
+    z-index:10;
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+    0%,100%{box-shadow:0 0 20px #ff0057;}
+    50%{box-shadow:0 0 60px #ffb300;}
+}
+
+/* photo */
+.photo{
+    width:220px;
+    height:220px;
+    border-radius:15px;
+    overflow:hidden;
+    position:absolute;
+    top:20px;
+    left:30px;
+    border:3px solid white;
+    transform:scale(0);
+    transition:1s;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* reveal animation */
+.open .photo{
+    transform:scale(1);
+}
+
+/* text */
+.message{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    opacity:0;
+    transition:1.5s;
+}
+
+.show{
+    opacity:1;
+}
+
+.message h2{
+    color:#00ffe5;
+}
+
+/* click hint */
+.hint{
+    position:absolute;
+    bottom:10px;
+    color:white;
+    font-size:14px;
+    animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0.3;}
+}
+
+/* floating hearts burst */
+.pop{
+    position:absolute;
+    font-size:22px;
+    animation:boom 3s linear forwards;
+}
+
+@keyframes boom{
+    0%{transform:scale(1); opacity:1;}
+    100%{transform:translateY(-400px) scale(2); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<script>
+// background hearts (NON clickable)
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart-bg";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*window.innerWidth+"px";
+    h.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<!-- CLICKABLE CARD -->
+<div class="card" id="card" onclick="openCard()">
+
+    <!-- 🖼️ PUT YOUR IMAGE HERE -->
+    <div class="photo">
+        <img src="rehan.jpg" alt="Rehan & Mustakim">
+    </div>
+
+    <div class="message" id="msg">
+        <h2>Dear Rehan ❤️</h2>
+
+        <p>
+            This is not just a photo…<br>
+            it’s a memory of our bond forever.
+        </p>
+
+        <p>
+            You are my brother, my strength, my happiness.
+        </p>
+
+        <h3>I LOVE YOU BROTHER 💙</h3>
+
+        <p>— Mustakim Saudagar ✨</p>
+    </div>
+
+    <div class="hint">🎁 Click to reveal memory</div>
+</div>
+
+<script>
+function openCard(){
+
+    document.getElementById("card").classList.add("open");
+    document.getElementById("msg").classList.add("show");
+
+    // heart explosion
+    for(let i=0;i<40;i++){
+        let p=document.createElement("div");
+        p.className="pop";
+        p.innerHTML=Math.random()>0.5?"❤️":"💙";
+        p.style.left=(window.innerWidth/2)+"px";
+        p.style.top=(window.innerHeight/2)+"px";
+        document.body.appendChild(p);
+
+        setTimeout(()=>p.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
